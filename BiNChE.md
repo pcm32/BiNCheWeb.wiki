@@ -4,6 +4,10 @@ Following in the footsteps of enrichment tools for the Gene Ontology, BiNChE uti
 
 Entry page: **[http://www.ebi.ac.uk/chebi/tools/binche/](http://www.ebi.ac.uk/chebi/tools/binche/)**
 
+* [Web Interface](#web-interface)
+* [Use Cases](#use-cases)
+* [Implementation and Core Library (API)](#implementation-and-core-library-api)
+
 ## Web Interface
 ### Input
 * weighted
