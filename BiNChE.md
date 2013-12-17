@@ -19,11 +19,19 @@ Entry page: **[http://www.ebi.ac.uk/chebi/tools/binche/](http://www.ebi.ac.uk/ch
 * fragment
 
 ### Target of Enrichment
+The ChEBI chemical ontology includes three chemical branches: roles, classifications, and sub-atomic particles. BiNChE only makes use of the chemical roles and classifications. Depending on the scientific question, the branches can be used separately or in combination for an enrichment analysis.
+
 * ChEBI structure classification
+The structure classification describes a molecular entity based on its ocmposition and/or the connectivity between its constituent atoms.
+
 * ChEBI role classification
+The role classification describes the role of a molecular entity within a biological context and/or its intended use by humans.
+
 * ChEBI structure and role classification
+The structure and role classification is the union of both classifications. Note that the structure classification is significantly larger than the role classification.
 
 ### Graph Prunning Strategies
+The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enricht terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, prunning strategies have been added to the graph layout to remove irrelevant terms.
 
 ## Use Cases
 ### Weighted
