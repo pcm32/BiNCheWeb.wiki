@@ -21,33 +21,32 @@ Entry page: **[http://www.ebi.ac.uk/chebi/tools/binche/](http://www.ebi.ac.uk/ch
 ### Target of Enrichment
 The ChEBI chemical ontology includes three chemical branches: roles, classifications, and sub-atomic particles. BiNChE only makes use of the chemical roles and classifications. Depending on the scientific question, the branches can be used separately or in combination for an enrichment analysis.
 
-* ChEBI structure classification
+* ChEBI structure classification:
 The structure classification describes a molecular entity based on its ocmposition and/or the connectivity between its constituent atoms.
 
-* ChEBI role classification
+* ChEBI role classification:
 The role classification describes the role of a molecular entity within a biological context and/or its intended use by humans.
 
-* ChEBI structure and role classification
+* ChEBI structure and role classification:
 The structure and role classification is the union of both classifications. Note that the structure classification is significantly larger than the role classification.
 
 ### Graph Prunning Strategies
 The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enriched terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, prunning strategies have been added to the graph layout to remove irrelevant terms. Only terms that are not enriched are subjected to the prunning methods.
 
-* Zero Degree Vertex Pruner
+* Zero Degree Vertex Pruner:
 Removes vertices that have a total degree of zero.
 
-* Root Children Pruner
-Removes the first three level of children vertices from the root vertex of the chemical and role ontology. The removed vertices refer to less meaningful terms, such as "molecular entity", "chemical substance", or "application", and skew the overall graph layout.
+* Root Children Pruner:
+Removes the first three levels of children vertices from the root vertex of the chemical and role ontology. The removed vertices refer to less meaningful terms, such as "molecular entity", "chemical substance", or "application", and skew the overall graph layout.
 
-* Molecule Leaves Pruner
-Prunes leaves that are molecules (most of them should be).
-This prunner inspects the graph, descending to the leaves and removing any leave that it is a defined molecule, and not a class or role. This is useful for reducing nodes in the binomial enrichment analysis.
+* Molecule Leaves Pruner:
+Removes leaves (terminal vertices) that represent discrete molecules and not a class or role.
 
-* Low P-Value Branch Pruner
+* Low P-Value Branch Pruner:
 Removes branches from the graph components that contain only vertices with a p-value greater than 0.05.
 
-* Linear Branch Collapser Pruner
-
+* Linear Branch Collapser Pruner:
+Collapses linear branches within the graph to hide connecting vertices that are not involved in branching. Consequently, these vertices have an in- and out-degree of one.
 
 ## Use Cases
 ### Weighted
