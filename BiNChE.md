@@ -60,23 +60,23 @@ Collapses linear branches within the graph to hide connecting vertices that are 
 
 ## Use Cases
 ### Weighted
-Weighted analysis can be used to analyse weighted metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The scores and identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Analysis shows enrichment in the terms ""
 
-```
-CHEBI:15413	1.0
-CHEBI:76215	0.989
-CHEBI:50202	0.862
-CHEBI:15649	0.293
-CHEBI:52047	0.252
-CHEBI:16035	0.236
-CHEBI:27725	0.235
-CHEBI:3237	0.233
-CHEBI:18131	0.23
-CHEBI:27587	0.226
-```
 
 ### Plain
+Plainanalysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Amongst others, analysis shows enrichment in the terms _chromanone_ and _chromanes_. Here, the analysis suggests that the spectrum represents a bicyclic compound that belongs to the class of _chromanes_.
 
+```
+CHEBI:15413
+CHEBI:76215
+CHEBI:50202
+CHEBI:15649
+CHEBI:52047
+CHEBI:16035
+CHEBI:27725
+CHEBI:3237
+CHEBI:18131
+CHEBI:27587
+```
 
 ### Fragment
 
