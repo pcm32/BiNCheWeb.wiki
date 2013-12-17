@@ -21,10 +21,10 @@ For the weighted analysis, a list of ChEBI identifiers plus weights (decimal num
 Plain analysis runs a [bionomial test](http://en.wikipedia.org/wiki/Binomial_test) to check for the statistical significance of deviations of input related ontological terms from the background population.
 
 * Weighted:
-Weighted analysis runs a Sadd
+Weighted analysis runs a [SaddleSum](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf) implementation that "approximates the distribution of sum of weights asymptotically by saddlepoint method" (see the [manual](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf). The weights indicate the importance of each term. 
 
 * Fragment:
-
+Fragment analysis is a weighted analysis but uses different prunning strategies on the resulting graph to highlight molecular entities that are enriched. "Fragments" should be understood as molecular fragments or functional groups. Data would typically come from fragmentation mass spectrometry experiments. In contrast to the weighted analysis option, terminal molecular leaves or root vertices are _not_ removed.
 
 The significance of the results are corrected for multiple hypothesis testing using Benjamini and Hochberg's false-discovery rate. Currently for both types of analysis, the enrichment is calculated taking the entire selected ontology as background population.
 
