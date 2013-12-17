@@ -10,6 +10,8 @@ Entry page: **[http://www.ebi.ac.uk/chebi/tools/binche/](http://www.ebi.ac.uk/ch
 
 ## Web Interface
 ### Input
+The plain or unweighted analysis requires a list of ChEBI identifiers to be submitted, and relies on a binomial test to define whether the provided list is enriched in certain ChEBI categories. For the weighted analysis, the tool receives a list of ChEBI identifiers accompanied by decimal number (for instance, intensity). This type of enrichment uses an implementation of the SaddleSum algorithm (Stojmirovi´ c and Yu, 2010) to calculate the significance of an enrichment. The significance of the results are corrected for multiple hypothesis testing using Benjamini & Hochberg’s false-discovery rate. Currently for both types of analysis, the enrichment is calculated taking the entire ontology as background population. We intend to provide an option for a user defined background population in the future.
+
 * weighted
 * plain
 
