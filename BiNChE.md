@@ -31,7 +31,23 @@ The role classification describes the role of a molecular entity within a biolog
 The structure and role classification is the union of both classifications. Note that the structure classification is significantly larger than the role classification.
 
 ### Graph Prunning Strategies
-The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enricht terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, prunning strategies have been added to the graph layout to remove irrelevant terms.
+The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enriched terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, prunning strategies have been added to the graph layout to remove irrelevant terms. Only terms that are not enriched are subjected to the prunning methods.
+
+* Zero Degree Vertex Pruner
+Removes vertices that have a total degree of zero.
+
+* Root Children Pruner
+Removes the first three level of children vertices from the root vertex of the chemical and role ontology. The removed vertices refer to less meaningful terms, such as "molecular entity", "chemical substance", or "application", and skew the overall graph layout.
+
+* Molecule Leaves Pruner
+Prunes leaves that are molecules (most of them should be).
+This prunner inspects the graph, descending to the leaves and removing any leave that it is a defined molecule, and not a class or role. This is useful for reducing nodes in the binomial enrichment analysis.
+
+* Low P-Value Branch Pruner
+Removes branches from the graph components that contain only vertices with a p-value greater than 0.05.
+
+* Linear Branch Collapser Pruner
+
 
 ## Use Cases
 ### Weighted
