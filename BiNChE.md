@@ -21,7 +21,7 @@ For the weighted analysis, a list of ChEBI identifiers plus weights (decimal num
 Plain analysis runs a [bionomial test](http://en.wikipedia.org/wiki/Binomial_test) to check for the statistical significance of deviations of input related ontological terms from the background population.
 
 * Weighted:
-Weighted analysis runs a [SaddleSum](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf) implementation that "approximates the distribution of sum of weights asymptotically by saddlepoint method" (see the [manual](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf). The weights indicate the importance of each term. 
+Weighted analysis runs a [SaddleSum](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf) implementation that "approximates the distribution of sum of weights asymptotically by saddlepoint method" (see the [manual](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf)). The weights indicate the importance of each term. 
 
 * Fragment:
 Fragment analysis is a weighted analysis but uses different prunning strategies on the resulting graph to highlight molecular entities that are enriched. "Fragments" should be understood as molecular fragments or functional groups. Data would typically come from fragmentation mass spectrometry experiments. In contrast to the weighted analysis option, terminal molecular leaves or root vertices are _not_ removed.
@@ -60,7 +60,25 @@ Collapses linear branches within the graph to hide connecting vertices that are 
 
 ## Use Cases
 ### Weighted
+Weighted analysis can be used to analyse weighted metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The scores and identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Analysis shows enrichment in the terms ""
+
+```
+CHEBI:15413	1.0
+CHEBI:76215	0.989
+CHEBI:50202	0.862
+CHEBI:15649	0.293
+CHEBI:52047	0.252
+CHEBI:16035	0.236
+CHEBI:27725	0.235
+CHEBI:3237	0.233
+CHEBI:18131	0.23
+CHEBI:27587	0.226
+CHEBI:582771	0.19
+```
+
 ### Plain
+
+
 ### Fragment
 
 ## Implementation and Core Library (API)
