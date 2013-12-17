@@ -16,12 +16,17 @@ The plain or unweighted analysis requires a list of ChEBI identifiers and relies
 * Weighted:
 For the weighted analysis, a list of ChEBI identifiers plus weights (decimal number) is needed. The ChEBI identifier and weight columns are tab-delimited. Examples for weights are intensity values from measurements or score values from putative molecule identification lists. This type of enrichment uses an implementation of the SaddleSum algorithm to calculate the significance of an enrichment.
 
-The significance of the results are corrected for multiple hypothesis testing using Benjamini and Hochberg's false-discovery rate. Currently for both types of analysis, the enrichment is calculated taking the entire selected ontology as background population.
-
 ### Type of Analysis
-* weighted
-* plain
-* fragment
+* Plain:
+Plain analysis runs a [bionomial test](http://en.wikipedia.org/wiki/Binomial_test) to check for the statistical significance of deviations of input related ontological terms from the background population.
+
+* Weighted:
+Weighted analysis runs a Sadd
+
+* Fragment:
+
+
+The significance of the results are corrected for multiple hypothesis testing using Benjamini and Hochberg's false-discovery rate. Currently for both types of analysis, the enrichment is calculated taking the entire selected ontology as background population.
 
 ### Target of Enrichment
 The ChEBI chemical ontology includes three chemical branches: roles, classifications, and sub-atomic particles. BiNChE only makes use of the chemical roles and classifications. Depending on the scientific question, the branches can be used separately or in combination for an enrichment analysis.
