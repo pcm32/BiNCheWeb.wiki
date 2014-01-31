@@ -60,10 +60,35 @@ Collapses linear branches within the graph to hide connecting vertices that are 
 
 ## Use Cases
 ### Weighted
+Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "very long-chain fatty acyl-CoA" (CHEBI:61910) in the target tissue (brain). Subsequent reasoning about the presence of acyol-CoAs in that tissues helps to validate and refine the methods used.
 
+```
+CHEBI:16708	1
+CHEBI:17689	1
+CHEBI:24549	0.5
+CHEBI:29101	1
+CHEBI:50622	1
+CHEBI:52966	0.1
+CHEBI:63540	1
+CHEBI:63543	0.5
+CHEBI:63546	1
+CHEBI:63548	1
+CHEBI:65136	1
+CHEBI:72714	0.5
+CHEBI:72715	1
+CHEBI:73061	1
+CHEBI:73072	1
+CHEBI:73074	1
+CHEBI:75108	0.5
+CHEBI:76450	1
+ChEBI:11851	1
+ChEBI:12962	0.1
+ChEBI:13115	1
+ChEBI:13705	1
+```
 
 ### Plain
-Plainanalysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Amongst others, analysis shows enrichment in the terms _chromanone_ and _chromanes_. Here, the analysis suggests that the spectrum represents a bicyclic compound that belongs to the class of _chromanes_.
+Plain analysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Amongst others, analysis shows enrichment in the terms _chromanone_ and _chromanes_. Here, the analysis suggests that the spectrum represents a bicyclic compound that belongs to the class of _chromanes_.
 
 ```
 CHEBI:15413
@@ -77,8 +102,6 @@ CHEBI:3237
 CHEBI:18131
 CHEBI:27587
 ```
-
-### Fragment
 
 ## Implementation and Core Library (API)
 [http://cytoscapeweb.cytoscape.org/](http://cytoscapeweb.cytoscape.org/)
