@@ -60,7 +60,7 @@ Collapses linear branches within the graph to hide connecting vertices that are 
 
 ## Use Cases
 ### Weighted
-Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "very long-chain fatty acyl-CoA" (CHEBI:61910) in the target tissue (brain). Subsequent reasoning about the presence of acyol-CoAs in that tissues helps to validate and refine the methods used.
+Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "very long-chain fatty acyl-CoA" (CHEBI:61910) in the target tissue (brain). Subsequent reasoning about the presence of acyol-CoAs in that tissue helps to validate and refine the methods used.
 
 ```
 CHEBI:16708	1
