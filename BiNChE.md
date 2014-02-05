@@ -24,15 +24,15 @@ Plain analysis runs a [bionomial test](http://en.wikipedia.org/wiki/Binomial_tes
 Weighted analysis runs a [SaddleSum](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf) implementation that "approximates the distribution of sum of weights asymptotically by saddlepoint method" (see the [manual](http://bioinformatics.oxfordjournals.org/content/suppl/2012/01/24/bts041.DC1/Manual.pdf)). The weights indicate the importance of each term. 
 
 * Fragment:
-Fragment analysis is a weighted analysis but uses different prunning strategies on the resulting graph to highlight molecular entities that are enriched. "Fragments" should be understood as molecular fragments or functional groups. Data would typically come from fragmentation mass spectrometry experiments. In contrast to the weighted analysis option, terminal molecular leaves or root vertices are _not_ removed.
+Fragment analysis is a weighted analysis limited to the chemical classes of the ChEBI ontology (Roles are not used) and uses different pruning strategies on the resulting graph to highlight molecular entities that are enriched. "Fragments" should be understood as molecular fragments or functional groups. Data would typically come from fragmentation mass spectrometry experiments. In contrast to the weighted analysis option, terminal molecular leaves or root vertices are _not_ removed.
 
-The significance of the results are corrected for multiple hypothesis testing using Benjamini and Hochberg's false-discovery rate. Currently for both types of analysis, the enrichment is calculated taking the entire selected ontology as background population.
+The significance of the results are corrected in every case for multiple hypothesis testing using Benjamini and Hochberg's false-discovery rate (FDR). In all the types of analysis, the enrichment is calculated taking the entire selected ontology as background population.
 
 ### Target of Enrichment
 The ChEBI chemical ontology includes three chemical branches: roles, classifications, and sub-atomic particles. BiNChE only makes use of the chemical roles and classifications. Depending on the scientific question, the branches can be used separately or in combination for an enrichment analysis.
 
 * ChEBI structure classification:
-The structure classification describes a molecular entity based on its ocmposition and/or the connectivity between its constituent atoms.
+The structure classification describes a molecular entity based on its composition and/or the connectivity between its constituent atoms.
 
 * ChEBI role classification:
 The role classification describes the role of a molecular entity within a biological context and/or its intended use by humans.
@@ -40,8 +40,8 @@ The role classification describes the role of a molecular entity within a biolog
 * ChEBI structure and role classification:
 The structure and role classification is the union of both classifications. Note that the structure classification is significantly larger than the role classification.
 
-### Graph Prunning Strategies
-The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enriched terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, prunning strategies have been added to the graph layout to remove irrelevant terms. Only terms that are not enriched are subjected to the prunning methods.
+### Graph Pruning Strategies
+The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enriched terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, pruning strategies have been added to the graph layout to remove irrelevant terms. Only terms that are not enriched are subjected to the pruning methods.
 
 * Zero Degree Vertex Pruner:
 Removes vertices that have a total degree of zero.
@@ -73,8 +73,11 @@ For the pre-loop phase this strategy applies the High Value Branch Pruner (0.05)
 In the initial phase, this strategy applies the Molecule Leaves Pruner, the Root Children Pruner (4 levels, no repetition), and the High P-Value Branch Pruner(0.05). No pruners are applied in the loop phase. In the final phase, the Linear Branch Collapser and Zero Degree Vertex Pruners are applied.
 
 ## Use Cases
+
+In general, any list of small molecules, produced via a computational pipeline, experimental technique or any other method, is suitable for the analysis through BiNChE. Examples of these could a list of small molecules that are relevant within a set of biological assays; metabolites that are consumed or produced by a set of enzymes of interest; a set of metabolites that are known to be part of the metabolism of an organism but that are absent in other organisms of interest; a set of small molecules that where defined as relevant in a metabolomics study; etc.
+
 ### Weighted
-Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "very long-chain fatty acyl-CoA" (CHEBI:61910) in the target tissue (brain). Subsequent reasoning about the presence of acyol-CoAs in that tissue helps to validate and refine the methods used.
+Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis or metabolomics. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "very long-chain fatty acyl-CoA" (CHEBI:61910) in the target tissue (brain). Subsequent reasoning about the presence of acyl-CoAs in that tissue helps to validate and refine the methods used.
 
 ```
 CHEBI:16708	1
