@@ -16,6 +16,9 @@ The plain or unweighted analysis requires a list of ChEBI identifiers and relies
 * Weighted:
 For the weighted analysis, a list of ChEBI identifiers plus weights (decimal number) is needed. The ChEBI identifier and weight columns are tab-delimited. Examples for weights are intensity values from measurements or score values from putative molecule identification lists. This type of enrichment uses an implementation of the SaddleSum algorithm to calculate the significance of an enrichment.
 
+* Fragment:
+This is a particular case of a weighted analysis, where only a subset of the ontology is used and certain pruners are applied. As such, the input is the same as that described for the weighted analysis.
+
 ### Type of Analysis
 * Plain:
 Plain analysis runs a [bionomial test](http://en.wikipedia.org/wiki/Binomial_test) to check for the statistical significance of deviations of input related ontological terms from the background population.
