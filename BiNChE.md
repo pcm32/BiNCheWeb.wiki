@@ -44,7 +44,7 @@ The role classification describes the role of a molecular entity within a biolog
 The structure and role classification is the union of both classifications. Note that the structure classification is significantly larger than the role classification.
 
 ### Graph Pruning Strategies
-The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enriched terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, pruning strategies have been added to the graph layout to remove irrelevant terms. Only terms that are not enriched are subjected to the pruning methods.
+The ChEBI ontology forms a directed cyclic graph. The challenge in the visualisation of enrichment results lies in the complexity and detail of the ontology graph. An informative graph should -- first and foremost -- show enriched ontological terms. To add information to that mere list of enriched terms, it is essential to map the relative position or connectivity of those terms to each other. To avoid unnecessary cluttering of the graph, pruning strategies have been added to the graph layout to remove irrelevant terms. Only terms that are not enriched are subjected to the pruning methods. In terms of code, pruners must implement the [ChEBIGraphPruner](https://github.com/pcm32/BiNChE/blob/develop/src/main/java/net/sourceforge/metware/binche/graph/ChEBIGraphPruner.java) interface.
 
 * Zero Degree Vertex Pruner:
 Removes vertices that have a total degree of zero.
