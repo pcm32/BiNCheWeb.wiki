@@ -52,11 +52,25 @@ Removes the first three levels of children vertices from the root vertex of the 
 * Molecule Leaves Pruner:
 Removes leaves (terminal vertices) that represent discrete molecules and not a class or role.
 
-* Low P-Value Branch Pruner:
+* High P-Value Branch Pruner:
 Removes branches from the graph components that contain only vertices with a p-value greater than 0.05.
 
 * Linear Branch Collapser Pruner:
 Collapses linear branches within the graph to hide connecting vertices that are not involved in branching. Consequently, these vertices have an in- and out-degree of one.
+
+To use pruners, they need to be combined through pruning strategies. Pruning strategies implement the [PruningStrategy] (https://github.com/pcm32/BiNChE/blob/develop/src/main/java/net/sourceforge/metware/binche/graph/PrunningStrategy.java) interface. Given that the different pruners exert changes on the graph on each application, subsequent applications of them on the graph can further reduce its elements. Pruning strategies apply pruners at three stages: initial, loop, and final, which are executed in that order. For each of these stages, pruners need to be assigned (a pruner can be assigned to more than one phase). The initial and final phases only involve the application of pruners a single time, while the loop phase iterates the application of the pruners set for the loop phase until the graph converges. Currently, the implemented strategies are:
+
+* Empty Pruning Strategy:
+No pruning applied.
+
+* Fragment Enrichment Pruning Strategy:
+Applies the High P-Value Branch Pruner (with a cut-off at 0.05) and the Linear Branch Collapser Pruner, both in the initial and loop phases.
+
+* Plain Enrichment Pruning Strategy:
+For the pre-loop phase this strategy applies the High Value Branch Pruner (0.05), the Linear Branch Collapser Pruner, and the Root Children Pruner (3 levels, without repetition). During the loop phase, this strategy applies the Molecule Leaves Pruner, the High P-Value Branch Pruner (0.05), the Linear Branch Collapser Pruner, and the Zero Degree Vertex Pruner. No pruners are applied in the final phase post-loop.
+
+* Weighted Enrichment Pruning Strategy
+In the initial phase, this strategy applies the Molecule Leaves Pruner, the Root Children Pruner (4 levels, no repetition), and the High P-Value Branch Pruner(0.05). No pruners are applied in the loop phase. In the final phase, the Linear Branch Collapser and Zero Degree Vertex Pruners are applied.
 
 ## Use Cases
 ### Weighted
