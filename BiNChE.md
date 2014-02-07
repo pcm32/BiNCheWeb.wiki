@@ -126,6 +126,3 @@ CHEBI:27587
 ## Implementation and Core Library (API)
 [http://cytoscapeweb.cytoscape.org/](http://cytoscapeweb.cytoscape.org/)
 [https://github.com/pcm32/BiNChE](https://github.com/pcm32/BiNChE)
-### Usage
-``` java
-```
