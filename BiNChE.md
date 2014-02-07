@@ -115,6 +115,8 @@ This command produces the following view:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_labels.png)
 This command produces the following view:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_labels_applied.png)
+
+
 ## Use Cases
 
 In general, any list of small molecules, produced via a computational pipeline, experimental technique or any other method, is suitable for the analysis through BiNChE. Examples of these could a list of small molecules that are relevant within a set of biological assays; metabolites that are consumed or produced by a set of enzymes of interest; a set of metabolites that are known to be part of the metabolism of an organism but that are absent in other organisms of interest; a set of small molecules that where defined as relevant in a metabolomics study; etc.
