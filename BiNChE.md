@@ -91,12 +91,30 @@ Once the enrichment analysis result is presented to the user through the UI, the
 * Direct neighbours : all the connected nodes (parents and children, one degree), can be selected through a contextual menu.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_first_neighbours.png) 
 
-* Decluttering the results: This steps allow to declutter the graph to focus on regions of interest.
-** Hide non-selected nodes : Once a set of nodes have been selected, the complement of nodes can be hidden by using the menu:
+* Change layout : for the visible nodes, the layout can be changed through the menu.
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/layout.png) 
+Resulting in the following arrangement for those nodes:
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/layout_applied.png)
+
+ 
+###Decluttering results: 
+
+These steps allow you to declutter the graph, to focus on regions of interest.
+
+* Hide non-selected nodes : Once a set of nodes have been selected, the complement of nodes can be hidden by using the menu:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_selected.png)
-This results in the following view:
+This command produces the following view:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_selected_B.png)  
 
+* Hide non-significant nodes : hides nodes with p-value > 0.05 through the menu:
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_significant.png)
+This command produces the following view:
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_significant_B.png)
+
+* Hide node's labels : reduces the clutter by hiding the labels of the nodes using the menu option:
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_labels.png)
+This command produces the following view:
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_labels_applied.png)
 ## Use Cases
 
 In general, any list of small molecules, produced via a computational pipeline, experimental technique or any other method, is suitable for the analysis through BiNChE. Examples of these could a list of small molecules that are relevant within a set of biological assays; metabolites that are consumed or produced by a set of enzymes of interest; a set of metabolites that are known to be part of the metabolism of an organism but that are absent in other organisms of interest; a set of small molecules that where defined as relevant in a metabolomics study; etc.
