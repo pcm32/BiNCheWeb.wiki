@@ -75,6 +75,18 @@ For the pre-loop phase this strategy applies the High Value Branch Pruner (0.05)
 * Weighted Enrichment Pruning Strategy
 In the initial phase, this strategy applies the Molecule Leaves Pruner, the Root Children Pruner (4 levels, no repetition), and the High P-Value Branch Pruner(0.05). No pruners are applied in the loop phase. In the final phase, the Linear Branch Collapser and Zero Degree Vertex Pruners are applied.
 
+## Graphical Exploration of Results
+
+Once the enrichment analysis result is presented to the user through the UI, the user can explore the result interactively through the CytoscapeWeb interface provided. 
+
+* Highlighting and tooltip : hovering over a node highlights it and shows a tooltip with relevant data.
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/highlight_node.png)
+
+* Select node : clicking on a node selects it, changing the highlight to blue.
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_node.png)
+
+
+
 ## Use Cases
 
 In general, any list of small molecules, produced via a computational pipeline, experimental technique or any other method, is suitable for the analysis through BiNChE. Examples of these could a list of small molecules that are relevant within a set of biological assays; metabolites that are consumed or produced by a set of enzymes of interest; a set of metabolites that are known to be part of the metabolism of an organism but that are absent in other organisms of interest; a set of small molecules that where defined as relevant in a metabolomics study; etc.
