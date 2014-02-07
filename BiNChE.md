@@ -85,7 +85,11 @@ Once the enrichment analysis result is presented to the user through the UI, the
 * Select node : clicking on a node selects it, changing the highlight to blue.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_node.png)
 
+* Descendants : Given a node of interest, all its descendants can be selected through a contextual menu when clicking on the node.
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_descendants.png)
 
+* Direct neighbours : all the connected nodes (parents and children, one degree), can be selected through a contextual menu.
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_first_neighbours.png) 
 
 ## Use Cases
 
