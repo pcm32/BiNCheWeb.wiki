@@ -81,20 +81,25 @@ Once the enrichment analysis result is presented to the user through the UI, the
 
 * Highlighting and tooltip : hovering over a node highlights it and shows a tooltip with relevant data.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/highlight_node.png)
+  
 
 * Select node : clicking on a node selects it, changing the highlight to blue.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_node.png)
+  
 
 * Descendants : Given a node of interest, all its descendants can be selected through a contextual menu when clicking on the node.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_descendants.png)
+  
 
 * Direct neighbours : all the connected nodes (parents and children, one degree), can be selected through a contextual menu.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/select_first_neighbours.png) 
+  
 
 * Change layout : for the visible nodes, the layout can be changed through the menu.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/layout.png) 
 Resulting in the following arrangement for those nodes:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/layout_applied.png)
+  
 
  
 ###Decluttering results: 
@@ -105,11 +110,13 @@ These steps allow you to declutter the graph, to focus on regions of interest.
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_selected.png)
 This command produces the following view:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_selected_B.png)  
+  
 
 * Hide non-significant nodes : hides nodes with p-value > 0.05 through the menu:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_significant.png)
 This command produces the following view:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_non_significant_B.png)
+  
 
 * Hide node's labels : reduces the clutter by hiding the labels of the nodes using the menu option:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/hide_labels.png)
@@ -166,5 +173,53 @@ CHEBI:27587
 ```
 
 ## Implementation and Core Library (API)
+
+Source code for the core library can be found in [https://github.com/pcm32/BiNChE/](here). An example of usage would be:
+
+```
+Preferences binchePrefs = Preferences.userNodeForPackage(BiNChe.class);
+try {
+    if (binchePrefs.keys().length == 0) {
+        // loads the ChEBI Ontology file from ChEBI and process it for BiNChE
+        // if this hasn't been done already.
+        new OfficialChEBIOboLoader();
+    }
+} catch (Exception e) {
+    LOGGER.error("Problems loading preferences", e);
+    return;
+} 
+
+String ontologyFile = binchePrefs.get(BiNChEOntologyPrefs.RoleAndStructOntology.name(), null);
+// the input path points to a file where the list of ChEBI IDs (one per line, CHEBI:03432) are stored.
+String elementsForEnrichFile = inputPath;
+
+LOGGER.log(Level.INFO, "Setting default parameters ...");
+BingoParameters bingoParameters = getDefaultParameters(ontologyFile);
+
+BiNChe binche = new BiNChe();
+binche.setParameters(bingoParameters);
+
+LOGGER.log(Level.INFO, "Reading input file ...");
+try {
+    binche.loadDesiredElementsForEnrichmentFromFile(elementsForEnrichFile);
+} catch (IOException e) {
+    LOGGER.log(ERROR, "Error reading file: " + e.getMessage());
+    System.exit(1);
+}
+
+// enrichment analysis execution.
+binche.execute();
+
+// object to receive and process results
+ChebiGraph chebiGraph =
+        new ChebiGraph(binche.getEnrichedNodes(), binche.getOntology(), binche.getInputNodes());
+// the ChebiGraph can be traversed, for instance, to make a table of enrichment.
+
+LOGGER.log(Level.INFO, "Writing out graph ...");
+SvgWriter writer = new SvgWriter();
+// the graph can be written to svg.
+writer.writeSvg(chebiGraph.getVisualisationServer(), outputPath);
+```
+
 [http://cytoscapeweb.cytoscape.org/](http://cytoscapeweb.cytoscape.org/)
 [https://github.com/pcm32/BiNChE](https://github.com/pcm32/BiNChE)
