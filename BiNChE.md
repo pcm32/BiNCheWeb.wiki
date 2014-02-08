@@ -174,7 +174,7 @@ CHEBI:27587
 
 ## Implementation and Core Library (API)
 
-Source code for the core library can be found in [https://github.com/pcm32/BiNChE/](here). An example of usage would be:
+Source code for the core library can be found in [https://github.com/pcm32/BiNChE/](here). Javadocs for the core API can be found [http://pcm32.github.io/BiNCheWeb/javadocs/core/index.html](here). An example of usage would be:
 
 ```
 Preferences binchePrefs = Preferences.userNodeForPackage(BiNChe.class);
