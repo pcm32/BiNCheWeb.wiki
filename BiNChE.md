@@ -5,7 +5,7 @@ Following in the footsteps of enrichment tools for the Gene Ontology, BiNChE uti
 Entry page: **[http://www.ebi.ac.uk/chebi/tools/binche/](http://www.ebi.ac.uk/chebi/tools/binche/)**
 
 * [Web Interface](./BiNChE#web-interface)
-* [Graph Pruning Strategiess](./BiNChE#graph-pruning-strategies)
+* [Graph Pruning Strategies](./BiNChE#graph-pruning-strategies)
 * [Graphical Exploration of Results](./BiNChE#graphical-exploration-of-results)
 * [Use Cases](./BiNChE#use-cases)
 * [Implementation and Core Library (API)](./BiNChE#implementation-and-core-library-api)
