@@ -159,19 +159,24 @@ ChEBI:13705	1
 ```
 
 ### Plain
-Plain analysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Amongst others, analysis shows enrichment in the terms _chromanone_ and _chromanes_. Here, the analysis suggests that the spectrum represents a bicyclic compound that belongs to the class of _chromanes_.
+Plain analysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Amongst others, plain analysis shows significant enrichment in the term _flavonoids_. This suggests that the spectrum represents a compound with a C15 or C16 skeleton.
 
 ```
-CHEBI:15413
-CHEBI:76215
-CHEBI:50202
+CHEBI:78023
+CHEBI:78026
+CHEBI:78029
 CHEBI:15649
+CHEBI:34707
+CHEBI:8908 
 CHEBI:52047
-CHEBI:16035
-CHEBI:27725
-CHEBI:3237
-CHEBI:18131
 CHEBI:27587
+CHEBI:28103
+CHEBI:17846
+CHEBI:27725
+CHEBI:18131
+CHEBI:16035
+CHEBI:3237 
+CHEBI:15413
 ```
 
 ## Implementation and Core Library (API)
