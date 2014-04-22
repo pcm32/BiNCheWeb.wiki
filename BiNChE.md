@@ -131,31 +131,22 @@ This command produces the following view:
 In general, any list of small molecules, produced via a computational pipeline, experimental technique or any other method, is suitable for the analysis through BiNChE. Examples of these could be a list of small molecules that are relevant within a set of biological assays; metabolites that are consumed or produced by a set of enzymes of interest; a set of metabolites that are known to be part of the metabolism of an organism but that are absent in other organisms of interest; a set of small molecules that where defined as relevant in a metabolomics study; etc.
 
 ### Weighted
-Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis or metabolomics. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "very long-chain fatty acyl-CoA" (CHEBI:61910) in the target tissue (brain). Subsequent reasoning about the presence of acyl-CoAs in that tissue helps to validate and refine the methods used.
+Weighted analysis provides a bird eye view of a list of compounds that have associated weights, e.g. from network analysis or metabolomics. The example below comes from an effort to build tissue specific metabolic pathways. Here, weighted enrichment analysis highlights the presence of "isoquinolinol" (CHEBI:24923) in the target tissue. Subsequent reasoning about the presence of isoquinolinols in that tissue helps to validate and refine the methods used.
 
 ```
-CHEBI:16708	1
-CHEBI:17689	1
-CHEBI:24549	0.5
-CHEBI:29101	1
-CHEBI:50622	1
-CHEBI:52966	0.1
-CHEBI:63540	1
-CHEBI:63543	0.5
-CHEBI:63546	1
-CHEBI:63548	1
-CHEBI:65136	1
-CHEBI:72714	0.5
-CHEBI:72715	1
-CHEBI:73061	1
-CHEBI:73072	1
-CHEBI:73074	1
-CHEBI:75108	0.5
-CHEBI:76450	1
-ChEBI:11851	1
-ChEBI:12962	0.1
-ChEBI:13115	1
-ChEBI:13705	1
+CHEBI:17079	0.7665
+CHEBI:46816	0.7465
+CHEBI:28658	0.7465
+CHEBI:28611	0.7465
+CHEBI:28594	0.6915
+CHEBI:17048	0.6915
+CHEBI:7852	0.60575
+CHEBI:164200	0.2342
+CHEBI:8489	0.25321
+CHEBI:9630	0.2543
+CHEBI:59477	0.2335
+CHEBI:9495	0.2433
+CHEBI:3540	0.509
 ```
 
 ### Plain
