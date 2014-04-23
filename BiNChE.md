@@ -149,7 +149,7 @@ CHEBI:9495	0.2433
 CHEBI:3540	0.509
 ```
 
-### Plain
+### Plain - Metabolite identification through fragments
 Plain analysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/). Running MetFrag with default settings results in a list of 15 putative identifications of the fragmentation spectrum. The identifiers can be used as input for BiNChE after identifier conversion (e.g. using the ChEBI plug-in in KNIME). Amongst others, plain analysis shows significant enrichment in the term _flavonoids_. This suggests that the spectrum represents a compound with a C15 or C16 skeleton.
 
 ```
@@ -169,6 +169,57 @@ CHEBI:16035
 CHEBI:3237 
 CHEBI:15413
 ```
+
+### Plain - Metabolomics of macrophages
+
+Metabolights is a repository of metabolomics experiments. The study [MTBLS23](http://www.ebi.ac.uk/metabolights/MTBLS23): "Model-driven multi-omic data analysis elucidates metabolic immunomodulators of macrophage activation" provides small molecules in ChEBI that seem to increase and decrease. If we paste the list of ChEBI entities that decrease:
+
+```
+CHEBI:16797
+CHEBI:17141
+CHEBI:15728
+CHEBI:18344
+CHEBI:16335
+CHEBI:16027
+CHEBI:16958
+CHEBI:30769
+CHEBI:16737
+CHEBI:27389
+CHEBI:10696
+CHEBI:30796
+CHEBI:52742
+CHEBI:48300
+CHEBI:15428
+CHEBI:17345
+CHEBI:16668
+CHEBI:17368
+CHEBI:17596
+CHEBI:13172
+CHEBI:16977
+CHEBI:17053
+CHEBI:16015
+CHEBI:15603
+CHEBI:18019
+CHEBI:15729
+CHEBI:17115
+CHEBI:16857
+CHEBI:16414
+CHEBI:16995
+CHEBI:15756
+CHEBI:46905
+CHEBI:8337
+CHEBI:32816
+CHEBI:16610
+CHEBI:15746
+CHEBI:28842
+CHEBI:16695
+CHEBI:17712
+```
+
+with both the role and structural ontologies. As the following figure shows, L-alpha aminoacids are relevant in this part of the study. 
+![](http://pcm32.github.io/BiNCheWeb/images/useCases/MTBLS23_D.png)
+
+
 
 ## Implementation and Core Library (API)
 
