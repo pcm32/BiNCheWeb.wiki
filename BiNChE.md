@@ -172,7 +172,7 @@ CHEBI:15413
 
 ### Plain - Metabolomics of macrophages
 
-Metabolights is a repository of metabolomics experiments. The study [MTBLS23](http://www.ebi.ac.uk/metabolights/MTBLS23): "Model-driven multi-omic data analysis elucidates metabolic immunomodulators of macrophage activation" provides small molecules in ChEBI that seem to increase and decrease. If we paste the list of ChEBI entities that decrease:
+Metabolights is a repository of metabolomics experiments. The study [MTBLS23](http://www.ebi.ac.uk/metabolights/MTBLS23): "Model-driven multi-omic data analysis elucidates metabolic immunomodulators of macrophage activation" provides small molecules in ChEBI that seem to increase and decrease during the macrophage activation process. If we use the list of ChEBI entities that decrease:
 
 ```
 CHEBI:16797
@@ -216,7 +216,7 @@ CHEBI:16695
 CHEBI:17712
 ```
 
-with both the role and structural ontologies. As the following figure shows, L-alpha aminoacids are relevant in this part of the study. 
+with both the role and structural ontologies, we can see that, as the following figure shows, L-alpha aminoacids are relevant in this part of the study. 
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/MTBLS23_D.png)
 
 
