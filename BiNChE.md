@@ -170,6 +170,28 @@ CHEBI:3237
 CHEBI:15413
 ```
 
+<!-- 
+### Fragment Analysis - Metabolite identification through scored fragments
+
+Fragment analysis can be used to analyse metabolite identification lists from [MetFrag](http://msbi.ipb-halle.de/MetFrag/), using the normalised scores produced by MetFrag. The following list is an example result from running MetFrag
+
+```
+CHEBI:25858	1
+CHEBI:28177	0.940481260146315
+CHEBI:32783	0.433115472054345
+CHEBI:32777	0.433115472054345
+CHEBI:32759	0.433115472054345
+CHEBI:15903	0.324596069530877
+CHEBI:17925	0.324596069530877
+CHEBI:27667	0.324596069530877
+CHEBI:28563	0.324596069530877
+CHEBI:28061	0.324596069530877
+CHEBI:28729	0.324596069530877
+CHEBI:40656	0.324596069530877
+CHEBI:43104	0.324596069530877
+```
+-->
+
 ### Plain - Metabolomics of macrophages
 Metabolights is a repository of metabolomics experiments. The study [MTBLS23](http://www.ebi.ac.uk/metabolights/MTBLS23): "Model-driven multi-omic data analysis elucidates metabolic immunomodulators of macrophage activation" contains a list of small molecules with ChEBI identifiers that increase or decrease during the macrophage activation process. If we use the list of ChEBI entities that decrease with both the _role and structural ontologies_, we can see that, as the figure below shows, L-alpha aminoacids are most relevant in this part of the study. 
 
