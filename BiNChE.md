@@ -343,7 +343,10 @@ Which shows an enrichment of amino-acids, fatty-acids, and nucleobases. However,
     write.table(file="group3ChEBISalmonellaUseCase.txt",names(chebiGroups[chebiGroups==3]),quote = F,row.names = F, col.names = F)
 
 
-plus the [data file](http://pcm32.github.io/BiNCheWeb/dataForSalmonellaUseCase.txt) included with this wiki, one can replicate Figure 2 of the paper, and obtain 3 groups of ChEBI entities: 
+plus the [data file](http://pcm32.github.io/BiNCheWeb/dataForSalmonellaUseCase.txt) included with this wiki, one can replicate Figure 2 of the paper:
+![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/Figure2.png)
+
+and obtain 3 groups of ChEBI entities: 
 
 1.- Metabolites with higher abundance in control and lower abundance in virulence induction
 ```
