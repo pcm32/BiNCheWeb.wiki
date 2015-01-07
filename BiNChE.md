@@ -239,7 +239,191 @@ CHEBI:17712
 
 ![](http://pcm32.github.io/BiNCheWeb/images/useCases/MTBLS23_D.png)
 
+### Plain - MTBLS35: Salmonella Modulates Metabolism during Growth under Conditions that Induce Expression of Virulence Genes
 
+The MetaboLights study [MTBLS35](http://www.ebi.ac.uk/metabolights/MTBLS35) shows the metabolic response of Salmonella when virulence genes are induced. In this study, the researchers identified 66 metabolites that change (either decrease or increase) during virulence through GC-MS (see original work [here](http://http://europepmc.org/articles/PMC3665296)). The list of metabolites, obtained from the MetaboLights site, and mapped to ChEBI using the [Batch Conversion](http://cts.fiehnlab.ucdavis.edu/conversion/batchConvert) tool from the FiehnLab is available [here](http://pcm32.github.io/BiNCheWeb/files/dataForSalmonellaUseCase.txt). 
+
+The list of 66 metabolites (as ChEBI IDs) is:
+```
+CHEBI:26078
+CHEBI:44897
+CHEBI:29888
+CHEBI:17148
+CHEBI:32816
+CHEBI:422
+CHEBI:28875
+CHEBI:16610
+CHEBI:15741
+CHEBI:17821
+CHEBI:17568
+CHEBI:16199
+CHEBI:27248
+CHEBI:17712
+CHEBI:15699
+CHEBI:16335
+CHEBI:15918
+CHEBI:16708
+CHEBI:16958
+CHEBI:16015
+CHEBI:15725
+CHEBI:32398
+CHEBI:28140
+CHEBI:29003
+CHEBI:15954
+CHEBI:59265
+CHEBI:16196
+CHEBI:15728
+CHEBI:28842
+CHEBI:15760
+CHEBI:17561
+CHEBI:16977
+CHEBI:17115
+CHEBI:17053
+CHEBI:18019
+CHEBI:16040
+CHEBI:28645
+CHEBI:17895
+CHEBI:15603
+CHEBI:16643
+CHEBI:17203
+CHEBI:4167
+CHEBI:15729
+CHEBI:15971
+CHEBI:27266
+CHEBI:16857
+CHEBI:46905
+CHEBI:16108
+CHEBI:8337
+CHEBI:16027
+CHEBI:17533
+CHEBI:15428
+CHEBI:15693
+CHEBI:15850
+CHEBI:15978
+CHEBI:17375
+CHEBI:17368
+CHEBI:24898
+CHEBI:23673
+CHEBI:30794
+CHEBI:30797
+CHEBI:17385
+CHEBI:15940
+CHEBI:16349
+CHEBI:15756
+CHEBI:47013
+```
+Submitting this list to BiNChE for structural and role analysis, we obtain the following output:
+![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/all66MetabsSalmonella.tiff)
+
+Which shows an enrichment of amino-acids, fatty-acids, and nucleobases. However, this includes both metabolites with high a low levels in both scenarios (virulence and control). Using the following R code
+
+    library(data.table)
+    fread("dataForSalmonellaUseCase.txt")->salmonella
+    as.matrix(salmonella[,c(7:24),with=F])->salmonella.mat
+    rownames(salmonella.mat)<-salmonella$ChEBI
+    colnames(salmonella.mat)<-colnames(salmonella[,c(7:24),with=F])
+
+    library(gplots)
+
+    dist(salmonella.mat,method = "euclidean")->salmonella.mat.dist
+    hclust(salmonella.mat.dist,method = "centroid")->salmunella.mat.hclust
+    breaks = seq(min(salmonella.mat,na.rm = T),max(salmonella.mat,na.rm = T),length.out=1000)
+    gradient1 = colorpanel( sum( breaks[-1]<=0 ), "blue", "white" )
+    gradient2 = colorpanel( sum( breaks[-1]>0 ), "white", "red" )
+    hm.colors = c(gradient1,gradient2)
+    heatmap.2(salmonella.mat,dendrogram = "row",Colv = FALSE, breaks = breaks, col=hm.colors, labRow = c(""))->salmonella.hm2
+
+    color_clusters(salmonella.hm2$rowDendrogram,k=3,groupLabels = T)->salmonella.hm2.colours
+    heatmap.2(salmonella.mat, dendrogram = "row", Colv = FALSE, breaks = breaks, col=hm.colors,Rowv = salmonella.hm2.colours, labRow = c(""))->salmonella.hm2.coloured
+
+    #plot(salmonella.hm2.colours)
+    slice(salmonella.hm2.colours,k = 3)->chebiGroups
+    write.table(file="group1ChEBISalmonellaUseCase.txt",names(chebiGroups[chebiGroups==1]),quote = F,row.names = F, col.names = F)
+    write.table(file="group2ChEBISalmonellaUseCase.txt",names(chebiGroups[chebiGroups==2]),quote = F,row.names = F, col.names = F)
+    write.table(file="group3ChEBISalmonellaUseCase.txt",names(chebiGroups[chebiGroups==3]),quote = F,row.names = F, col.names = F)
+
+
+plus the [data file](http://pcm32.github.io/BiNCheWeb/dataForSalmonellaUseCase.txt) included with this wiki, one can replicate Figure 2 of the paper, and obtain 3 groups of ChEBI entities: 
+
+1.- Metabolites with higher abundance in control and lower abundance in virulence induction
+```
+CHEBI:16958
+CHEBI:16108
+CHEBI:16610
+CHEBI:30794
+CHEBI:32816
+CHEBI:59265
+CHEBI:16196
+CHEBI:28645
+CHEBI:17375
+CHEBI:15954
+CHEBI:15725
+CHEBI:28875
+CHEBI:16027
+CHEBI:16708
+CHEBI:15940
+CHEBI:15760
+CHEBI:8337
+CHEBI:16349
+CHEBI:26078
+CHEBI:15693
+CHEBI:15978
+CHEBI:15850
+```
+
+2.- Metabolites with higher abundance during first 4 hours after induction of virulence (and lower abundance in control and 20 hours after induction of virulence)
+```
+CHEBI:16199
+CHEBI:16857
+CHEBI:15741
+CHEBI:27266
+CHEBI:30797
+CHEBI:17368
+CHEBI:17568
+CHEBI:15756
+CHEBI:28842
+CHEBI:422
+CHEBI:4167
+CHEBI:29003
+CHEBI:15699
+CHEBI:47013
+```
+
+3.- Metabolites with higher abundance after 20 hours of virulence induction (but lower in control and 4 hours after virulence induction)
+```
+CHEBI:17533
+CHEBI:16335
+CHEBI:44897
+CHEBI:29888
+CHEBI:15918
+CHEBI:16040
+CHEBI:16015
+CHEBI:17712
+CHEBI:17561
+CHEBI:18019
+CHEBI:15971
+CHEBI:17115
+CHEBI:32398
+CHEBI:23673
+CHEBI:28140
+CHEBI:15728
+CHEBI:24898
+CHEBI:46905
+CHEBI:27248
+CHEBI:17148
+CHEBI:15428
+CHEBI:16977
+CHEBI:17053
+CHEBI:17385
+CHEBI:17821
+CHEBI:15603
+CHEBI:17895
+CHEBI:15729
+CHEBI:16643
+CHEBI:17203
+```
+
+Submitting set 1 shows enrichment in...
 
 ## Implementation and Core Library (API)
 
