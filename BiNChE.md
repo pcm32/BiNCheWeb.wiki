@@ -313,7 +313,7 @@ CHEBI:15756
 CHEBI:47013
 ```
 Submitting this list to BiNChE for structural and role analysis, we obtain the following output:
-![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/all66MetabsSalmonella.tiff)
+![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/all66MetabsSalmonella.png)
 
 Which shows an enrichment of amino-acids, fatty-acids, and nucleobases. However, this includes both metabolites with high a low levels in both scenarios (virulence and control). Using the following R code
 
@@ -423,7 +423,16 @@ CHEBI:16643
 CHEBI:17203
 ```
 
-Submitting set 1 shows enrichment in...
+Submitting set 1 shows the following enrichment:
+![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/group1MetabsSalmonella.png)
+
+Submitting set 2 shows the following enrichment:
+![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/group2MetabsSalmonella.png)
+
+Submitting set 3 shows the following enrichment:
+![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/group3MetabsSalmonella.png)
+
+
 
 ## Implementation and Core Library (API)
 
