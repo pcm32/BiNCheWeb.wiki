@@ -241,7 +241,7 @@ CHEBI:17712
 
 ### Plain - MTBLS35: Salmonella Modulates Metabolism during Growth under Conditions that Induce Expression of Virulence Genes
 
-The MetaboLights study [MTBLS35](http://www.ebi.ac.uk/metabolights/MTBLS35) shows the metabolic response of Salmonella when virulence genes are induced. In this study, the researchers identified 66 metabolites that change (either decrease or increase) during virulence through GC-MS (see original work [here](http://http://europepmc.org/articles/PMC3665296)). The list of metabolites, obtained from the MetaboLights site, and mapped to ChEBI using the [Batch Conversion](http://cts.fiehnlab.ucdavis.edu/conversion/batchConvert) tool from the FiehnLab is available [here](http://pcm32.github.io/BiNCheWeb/files/dataForSalmonellaUseCase.txt). 
+The MetaboLights study [MTBLS35](http://www.ebi.ac.uk/metabolights/MTBLS35) shows the metabolic response of Salmonella when virulence genes are induced. In this study, the researchers identified 66 metabolites that change (either decrease or increase) during virulence induction through GC-MS (see original work [here](http://http://europepmc.org/articles/PMC3665296)). The list of metabolites, obtained from the MetaboLights site, and mapped to ChEBI using the [Batch Conversion](http://cts.fiehnlab.ucdavis.edu/conversion/batchConvert) tool from the FiehnLab is available [here](http://pcm32.github.io/BiNCheWeb/files/dataForSalmonellaUseCase.txt). 
 
 The list of 66 metabolites (as ChEBI IDs) is:
 ```
@@ -315,7 +315,7 @@ CHEBI:47013
 Submitting this list to BiNChE for structural and role analysis, we obtain the following output:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/all66MetabsSalmonella.png)
 
-Which shows an enrichment of amino-acids, fatty-acids, and nucleobases. However, this includes both metabolites with high a low levels in both scenarios (virulence and control). Using the following R code
+which shows an enrichment of amino-acids, fatty-acids, and nucleobases. However, this first result includes metabolites that are relevant for both the control condition and the virulence state, we would like to separate this set of metabolites according to what is relevant in each state. In the study, they detected metabolites through GC-MS in non-virulent state (Salmonella cultured on LB media, control), 4 hours after virulence induction (Salmonella move to LPM media, sample taken 4 hours later), and 20 hours after virulence induction (same LPM media). They produced four replicates for each state. Using the following R code
 
     library(data.table)
     fread("dataForSalmonellaUseCase.txt")->salmonella
@@ -343,12 +343,12 @@ Which shows an enrichment of amino-acids, fatty-acids, and nucleobases. However,
     write.table(file="group3ChEBISalmonellaUseCase.txt",names(chebiGroups[chebiGroups==3]),quote = F,row.names = F, col.names = F)
 
 
-plus the [data file](http://pcm32.github.io/BiNCheWeb/dataForSalmonellaUseCase.txt) included with this wiki, one can replicate Figure 2 of the paper:
+plus the [data file](http://pcm32.github.io/BiNCheWeb/dataForSalmonellaUseCase.txt) from the supplementary materials available at MetaboLights (included with this wiki), one can replicate Figure 2 of the paper:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/Figure2.png)
 
-and obtain 3 groups of ChEBI entities: 
+From the heatmap, 3 groups of ChEBI entities can be separated (rows of the heatmap; columns are the conditions), as the colours of the dendrogram to the left of the heatmap indicates: 
 
-1.- Metabolites with higher abundance in control and lower abundance in virulence induction
+1.- Metabolites with higher abundance in control (non-virulence) and lower abundance during virulence induction (both at 4 hours and at 20 hours after induction):
 ```
 CHEBI:16958
 CHEBI:16108
@@ -429,12 +429,17 @@ CHEBI:17203
 Submitting set 1 shows the following enrichment:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/group1MetabsSalmonella.png)
 
+Which shows that in the non-virulent phase, nucleobases, purins, lipids and carbohydrates are relevant.
+
 Submitting set 2 shows the following enrichment:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/group2MetabsSalmonella.png)
+
+This implies that during the first four hours of virulence, fatty acids, some different monosaccharides (to the ones on the non-virulence phase), and alpha-amino acids start to play a role.
 
 Submitting set 3 shows the following enrichment:
 ![](http://pcm32.github.io/BiNCheWeb/images/useCaseSalmonella/group3MetabsSalmonella.png)
 
+Portraying that at 20 hours after the induction of virulence, higher abundances are shifted towards amino acids.
 
 
 ## Implementation and Core Library (API)
